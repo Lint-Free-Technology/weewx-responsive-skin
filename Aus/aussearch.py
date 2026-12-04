@@ -682,7 +682,8 @@ class FileFetch(object):
                 return data
         else:
             parsedUrl = urlparse(url)
-            connection = httplib.HTTPConnection(parsedUrl.netloc, timeout=10)
+            connection_class = httplib.HTTPSConnection if parsedUrl.scheme.lower() == 'https' else httplib.HTTPConnection
+            connection = connection_class(parsedUrl.netloc, timeout=10)
             connection.request('GET', parsedUrl.path, headers=headers)
             response = connection.getresponse()
             if response.status != 200:
